@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipFlop Zone - Digital Electronics Engineering Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <style>
+        /* CSS Variables for Theme Switching */
+        :root {
+            /* Light Theme (Default) */
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #ddd;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            --hover-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .dark-theme {
+            /* Dark Theme (PCB Aesthetic) */
+            --primary: #1a1f2e;
+            --secondary: #00b894;
+            --accent: #ff7675;
+            --success: #00cec9;
+            --warning: #fdcb6e;
+            --light: #2d3436;
+            --dark: #0c0e12;
+            --gray: #636e72;
+            --bg-color: #0c0e12;
+            --card-bg: #1a1f2e;
+            --text-color: #dfe6e9;
+            --border-color: #2d3436;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            --hover-shadow: 0 8px 25px rgba(0, 184, 148, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: background-color 0.3s;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+        }
+
+        #darkModeBtn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--secondary);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        #darkModeBtn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-left: 10px;
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.9), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .dark-theme .hero {
+            background: linear-gradient(rgba(12, 14, 18, 0.9), rgba(26, 31, 46, 0.9));
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: color-mix(in srgb, var(--secondary) 80%, black);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-small:hover {
+            opacity: 0.9;
+        }
+
+        /* Section Styles */
+        .section {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            transition: transform 0.3s;
+            border: 1px solid var(--border-color);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .section-icon {
+            background-color: var(--secondary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-right: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Simulator Section */
+        .simulator-section {
+            background-color: var(--card-bg);
+        }
+
+        .simulator-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .simulator-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .gate-buttons, .input-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .gate-btn {
+            padding: 8px 15px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--gray);
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all 0.3s;
+        }
+
+        .gate-btn.active, .gate-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--gray);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .input-btn.active, .input-btn:hover {
+            background-color: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .simulator-visual {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .gate-visualization {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .gate-diagram {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .input-a, .input-b, .output {
+            position: absolute;
+            padding: 10px;
+            background-color: var(--card-bg);
+            border-radius: 4px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .input-a { top: 20%; left: 10%; }
+        .input-b { top: 60%; left: 10%; }
+        .output { top: 40%; right: 10%; }
+
+        .gate-body {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+
+        .connection {
+            position: absolute;
+            background-color: var(--secondary);
+            height: 4px;
+        }
+
+        .connection-a {
+            width: 80px;
+            top: 30%;
+            left: 25%;
+        }
+
+        .connection-b {
+            width: 80px;
+            top: 70%;
+            left: 25%;
+        }
+
+        .connection-out {
+            width: 80px;
+            top: 50%;
+            left: 60%;
+        }
+
+        .truth-table {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .truth-table table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .truth-table th, .truth-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .truth-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .truth-table tr:hover {
+            background-color: color-mix(in srgb, var(--secondary) 20%, transparent);
+            cursor: pointer;
+        }
+
+        .truth-table tr.active {
+            background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+            font-weight: bold;
+        }
+
+        .table-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .ic-pinout {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .pinout-diagram {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .ic-body {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+            padding: 1rem;
+            position: relative;
+            height: 300px;
+        }
+
+        .ic-top {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--primary);
+        }
+
+        .notch {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            margin: 5px auto;
+        }
+
+        .pins {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .pin {
+            padding: 5px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 3px;
+            font-size: 0.9rem;
+            text-align: center;
+            cursor: help;
+        }
+
+        .pin.active {
+            background-color: var(--accent);
+        }
+
+        .pin-description h4 {
+            margin-bottom: 10px;
+        }
+
+        #pinDetails {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 4px;
+            min-height: 150px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border-left: 4px solid var(--secondary);
+            grid-column: span 2;
+        }
+
+        .card:hover {
+            box-shadow: var(--hover-shadow);
+        }
+
+        .card-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card h3 {
+            color: var(--text-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.4rem;
+        }
+
+        .card p {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .ic-card {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .simple-pinout, .pinout-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .pin-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .pin-group {
+            background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .pin-group h5 {
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .hdl-code {
+            background-color: #1e1e1e;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .hdl-code h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* K-Map Styles */
+        .k-map-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .k-map table {
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        .k-map th, .k-map td {
+            border: 2px solid var(--border-color);
+            padding: 15px;
+            text-align: center;
+            min-width: 50px;
+        }
+
+        .k-map th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .k-map .minterm {
+            background-color: color-mix(in srgb, var(--secondary) 30%, transparent);
+            font-weight: bold;
+        }
+
+        .boolean-expr {
+            font-family: monospace;
+            background-color: var(--card-bg);
+            padding: 10px;
+            border-radius: 4px;
+            color: var(--accent);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .interactive-kmap {
+            margin-top: 1rem;
+        }
+
+        .kmap-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Timing Diagram */
+        .timing-diagram {
+            margin-top: 2rem;
+        }
+
+        .timing-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .clock-speed {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timing-waveform {
+            background-color: var(--card-bg);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .waveform-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .waveform-label {
+            width: 40px;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        .waveform {
+            flex: 1;
+            height: 40px;
+            background-color: var(--light);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .waveform::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 49px,
+                var(--border-color) 49px,
+                var(--border-color) 50px
+            );
+        }
+
+        .waveform-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Quiz Module */
+        .quiz-module {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            grid-column: span 1;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .quiz-option {
+            padding: 10px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--secondary);
+        }
+
+        .quiz-option.correct {
+            background-color: color-mix(in srgb, var(--success) 30%, transparent);
+            border-color: var(--success);
+        }
+
+        .quiz-option.incorrect {
+            background-color: color-mix(in srgb, var(--accent) 30%, transparent);
+            border-color: var(--accent);
+        }
+
+        .quiz-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background-color: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .resource-card h3 {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .resource-list a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .resource-list a:hover {
+            color: var(--secondary);
+            text-decoration: underline;
+        }
+
+        .glossary dt {
+            font-weight: bold;
+            color: var(--secondary);
+            margin-top: 10px;
+        }
+
+        .glossary dd {
+            margin-left: 0;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 3px solid var(--border-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--secondary);
+        }
+
+        .footer-section p, .footer-section li {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .simulator-visual {
+                grid-template-columns: 1fr;
+            }
+            
+            .pinout-diagram {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-icon {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .content-grid, .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card {
+                grid-column: span 1;
+            }
+            
+            .k-map-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .quiz-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gate-diagram {
+                width: 250px;
+                height: 180px;
+            }
+            
+            .simulator-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Additional styles for better visual hierarchy */
+        .gate-visualization {
+            position: relative;
+            min-height: 250px;
+        }
+
+        .input-group span {
+            min-width: 60px;
+            display: inline-block;
+        }
+
+        .ic-body {
+            position: relative;
+            font-family: monospace;
+        }
+
+        .pin {
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+        }
+
+        .boolean-expr {
+            font-family: 'Courier New', monospace;
+            padding: 10px;
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        .dark-theme .boolean-expr {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        code[class*="language-"] {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .wave-segment {
+            transition: all 0.1s linear;
+        }
+        
+        .wave-transition {
+            transition: all 0.1s linear;
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle">
+        <button id="darkModeBtn" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i> Dark Mode
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-microchip logo-icon"></i>
+                <h1>FlipFlop <span>Zone</span></h1>
+                <span class="tagline">Digital Electronics Engineering Hub</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#combinational-ssi">Combinational SSI</a></li>
+                    <li><a href="#combinational-msi">Combinational MSI</a></li>
+                    <li><a href="#sequential-ssi">Sequential SSI</a></li>
+                    <li><a href="#simulator">Gate Simulator</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Master Digital Electronics</h2>
+            <p>Interactive learning platform with live simulations, IC pinouts, HDL code, and practical engineering insights for BTech students.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="scrollToSection('simulator')">Try Live Simulator</button>
+                <button class="btn btn-outline" onclick="scrollToSection('combinational-ssi')">Start Learning</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Gate Simulator -->
+    <section id="simulator" class="section simulator-section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Live Logic Gate Simulator</h2>
+                <p class="section-subtitle">Interactive circuit simulation - Toggle inputs to see real-time outputs</p>
+            </div>
+        </div>
+        
+        <article class="simulator-container">
+            <div class="simulator-controls">
+                <div class="gate-selector">
+                    <h3>Select Gate Type</h3>
+                    <div class="gate-buttons">
+                        <button class="gate-btn active" data-gate="AND">AND Gate</button>
+                        <button class="gate-btn" data-gate="OR">OR Gate</button>
+                        <button class="gate-btn" data-gate="NAND">NAND Gate</button>
+                        <button class="gate-btn" data-gate="NOR">NOR Gate</button>
+                        <button class="gate-btn" data-gate="XOR">XOR Gate</button>
+                        <button class="gate-btn" data-gate="XNOR">XNOR Gate</button>
+                    </div>
+                </div>
+                
+                <div class="input-controls">
+                    <h3>Input Controls</h3>
+                    <div class="input-buttons">
+                        <div class="input-group">
+                            <span>Input A:</span>
+                            <button class="input-btn active" data-input="A" data-value="0">0</button>
+                            <button class="input-btn" data-input="A" data-value="1">1</button>
+                        </div>
+                        <div class="input-group">
+                            <span>Input B:</span>
+                            <button class="input-btn active" data-input="B" data-value="0">0</button>
+                            <button class="input-btn" data-input="B" data-value="1">1</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="simulator-visual">
+                <div class="gate-visualization">
+                    <div class="gate-diagram">
+                        <div class="input-a">A = <span id="inputAValue">0</span></div>
+                        <div class="input-b">B = <span id="inputBValue">0</span></div>
+                        <div class="gate-body" id="gateBody">
+                            <span id="gateSymbol">AND</span>
+                        </div>
+                        <div class="output">Y = <span id="outputValue">0</span></div>
+                        <div class="connection connection-a"></div>
+                        <div class="connection connection-b"></div>
+                        <div class="connection connection-out"></div>
+                    </div>
+                </div>
+                
+                <aside class="truth-table">
+                    <h3>Truth Table</h3>
+                    <table id="truthTable">
+                        <thead>
+                            <tr>
+                                <th>A</th>
+                                <th>B</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                    <p class="table-note">Click any row to highlight the corresponding state</p>
+                </aside>
+            </div>
+            
+            <div class="ic-pinout">
+                <h3>IC Pinout: <span id="icName">7408 Quad 2-input AND Gate</span></h3>
+                <div class="pinout-diagram">
+                    <div class="ic-body">
+                        <div class="ic-top">
+                            <div class="notch"></div>
+                        </div>
+                        <div class="pins">
+                            <!-- Pins will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="pin-description">
+                        <h4>Pin Description</h4>
+                        <div id="pinDetails">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Combinational SSI Section -->
+    <section id="combinational-ssi" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-project-diagram"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Combinational SSI Circuits</h2>
+                <p class="section-subtitle">Small Scale Integration - Basic logic gates and simple combinational circuits</p>
+            </div>
+        </div>
+        
+        <article class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Basic Logic Gates & IC Pinouts</h3>
+                </div>
+                <div class="card-body">
+                    <p>SSI (Small Scale Integration) refers to ICs with fewer than 10 gates. Here are common SSI ICs with their pin configurations:</p>
+                    
+                    <div class="ic-card">
+                        <h4>7408 - Quad 2-input AND Gate</h4>
+                        <div class="simple-pinout">
+                            <div class="pin-row">
+                                <span class="pin">Pin 1: A1</span>
+                                <span class="pin">Pin 2: B1</span>
+                                <span class="pin">Pin 3: Y1</span>
+                                <span class="pin">Pin 4: A2</span>
+                            </div>
+                            <div class="pin-row">
+                                <span class="pin">Pin 5: B2</span>
+                                <span class="pin">Pin 6: Y2</span>
+                                <span class="pin">Pin 7: GND</span>
+                                <span class="pin">Pin 8: Y3</span>
+                            </div>
+                            <div class="pin-row">
+                                <span class="pin">Pin 9: A3</span>
+                                <span class="pin">Pin 10: B3</span>
+                                <span class="pin">Pin 11: Y4</span>
+                                <span class="pin">Pin 12: A4</span>
+                            </div>
+                            <div class="pin-row">
+                                <span class="pin">Pin 13: B4</span>
+                                <span class="pin">Pin 14: VCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hdl-code">
+                        <h4>Verilog Implementation</h4>
+                        <pre><code class="language-verilog">
+// AND Gate Module
+module and_gate(
+    input wire a,
+    input wire b,
+    output wire y
+);
+    assign y = a & b;
+endmodule
+
+// Testbench
+module and_gate_tb;
+    reg a, b;
+    wire y;
+    
+    and_gate uut(.a(a), .b(b), .y(y));
+    
+    initial begin
+        a = 0; b = 0; #10;
+        a = 0; b = 1; #10;
+        a = 1; b = 0; #10;
+        a = 1; b = 1; #10;
+        $finish;
+    end
+endmodule
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>K-Map Solver & Boolean Simplification</h3>
+                </div>
+                <div class="card-body">
+                    <p>Karnaugh Maps simplify Boolean expressions visually. Try this 3-variable example:</p>
+                    
+                    <div class="k-map-container">
+                        <div class="k-map">
+                            <table>
+                                <caption>K-Map for F(A,B,C) = Σm(0,2,4,5,6)</caption>
+                                <tr>
+                                    <th>AB\C</th>
+                                    <th>0</th>
+                                    <th>1</th>
+                                </tr>
+                                <tr>
+                                    <th>00</th>
+                                    <td class="minterm">1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <th>01</th>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <th>11</th>
+                                    <td class="minterm">1</td>
+                                    <td class="minterm">1</td>
+                                </tr>
+                                <tr>
+                                    <th>10</th>
+                                    <td class="minterm">1</td>
+                                    <td class="minterm">1</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="k-map-solution">
+                            <h4>Simplified Expression:</h4>
+                            <p class="boolean-expr">F = A'B'C' + AB' + AC'</p>
+                            <p>Groups identified:</p>
+                            <ul>
+                                <li>Quad: A (Covers minterms 4,5,6,7)</li>
+                                <li>Pair: B'C' (Covers minterms 0,4)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-kmap">
+                        <h4>Interactive K-Map</h4>
+                        <div class="kmap-controls">
+                            <button class="btn-small" onclick="toggleKMapCell(0)">Toggle 0</button>
+                            <button class="btn-small" onclick="toggleKMapCell(1)">Toggle 1</button>
+                            <button class="btn-small" onclick="toggleKMapCell(2)">Toggle 2</button>
+                            <button class="btn-small" onclick="toggleKMapCell(3)">Toggle 3</button>
+                            <button class="btn-small" onclick="resetKMap()">Reset</button>
+                        </div>
+                        <div id="interactiveKMap">
+                            <!-- Interactive K-Map will be inserted by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-module">
+                <h3>Test Your Knowledge: SSI Circuits</h3>
+                <div class="quiz-question">
+                    <p>1. How many independent AND gates are in a 7408 IC?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-correct="true">4</button>
+                        <button class="quiz-option">2</button>
+                        <button class="quiz-option">6</button>
+                        <button class="quiz-option">8</button>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2. Which of these is a universal gate?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">AND</button>
+                        <button class="quiz-option">OR</button>
+                        <button class="quiz-option" data-correct="true">NAND</button>
+                        <button class="quiz-option">XOR</button>
+                    </div>
+                </div>
+                <div class="quiz-result">
+                    <p>Score: <span id="quizScore1">0</span>/2</p>
+                    <button class="btn-small" onclick="resetQuiz(1)">Retry Quiz</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Combinational MSI Section -->
+    <section id="combinational-msi" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Combinational MSI Circuits</h2>
+                <p class="section-subtitle">Medium Scale Integration - Complex combinational circuits with 10-100 gates</p>
+            </div>
+        </div>
+        
+        <article class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>MSI Components & Pinouts</h3>
+                </div>
+                <div class="card-body">
+                    <p>MSI (Medium Scale Integration) ICs contain 10-100 gates. Common examples:</p>
+                    
+                    <div class="ic-card">
+                        <h4>74151 - 8:1 Multiplexer</h4>
+                        <div class="pinout-grid">
+                            <div class="pin-group">
+                                <h5>Input Pins</h5>
+                                <span class="pin">Pin 4: D0</span>
+                                <span class="pin">Pin 3: D1</span>
+                                <span class="pin">Pin 2: D2</span>
+                                <span class="pin">Pin 1: D3</span>
+                                <span class="pin">Pin 15: D4</span>
+                                <span class="pin">Pin 14: D5</span>
+                                <span class="pin">Pin 13: D6</span>
+                                <span class="pin">Pin 12: D7</span>
+                            </div>
+                            <div class="pin-group">
+                                <h5>Control Pins</h5>
+                                <span class="pin">Pin 11: S0 (LSB)</span>
+                                <span class="pin">Pin 10: S1</span>
+                                <span class="pin">Pin 9: S2 (MSB)</span>
+                                <span class="pin">Pin 7: Enable (Active LOW)</span>
+                            </div>
+                            <div class="pin-group">
+                                <h5>Output Pins</h5>
+                                <span class="pin">Pin 5: Y (Output)</span>
+                                <span class="pin">Pin 6: W (Complement)</span>
+                                <span class="pin">Pin 8: GND</span>
+                                <span class="pin">Pin 16: VCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hdl-code">
+                        <h4>VHDL Implementation - 8:1 MUX</h4>
+                        <pre><code class="language-vhdl">
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity mux8to1 is
+    Port (
+        D : in STD_LOGIC_VECTOR (7 downto 0);
+        S : in STD_LOGIC_VECTOR (2 downto 0);
+        Y : out STD_LOGIC
+    );
+end mux8to1;
+
+architecture Behavioral of mux8to1 is
+begin
+    process(D, S)
+    begin
+        case S is
+            when "000" => Y <= D(0);
+            when "001" => Y <= D(1);
+            when "010" => Y <= D(2);
+            when "011" => Y <= D(3);
+            when "100" => Y <= D(4);
+            when "101" => Y <= D(5);
+            when "110" => Y <= D(6);
+            when "111" => Y <= D(7);
+            when others => Y <= '0';
+        end case;
+    end process;
+end Behavioral;
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-module">
+                <h3>Test Your Knowledge: MSI Circuits</h3>
+                <div class="quiz-question">
+                    <p>1. How many selection lines does an 8:1 multiplexer have?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">2</button>
+                        <button class="quiz-option" data-correct="true">3</button>
+                        <button class="quiz-option">4</button>
+                        <button class="quiz-option">8</button>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2. Which IC is a 4-bit magnitude comparator?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">7408</button>
+                        <button class="quiz-option">74138</button>
+                        <button class="quiz-option" data-correct="true">7485</button>
+                        <button class="quiz-option">7474</button>
+                    </div>
+                </div>
+                <div class="quiz-result">
+                    <p>Score: <span id="quizScore2">0</span>/2</p>
+                    <button class="btn-small" onclick="resetQuiz(2)">Retry Quiz</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Sequential SSI Section -->
+    <section id="sequential-ssi" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-history"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Sequential SSI Circuits</h2>
+                <p class="section-subtitle">Circuits with memory - Output depends on current and past inputs</p>
+            </div>
+        </div>
+        
+        <article class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Flip-Flops & Timing Diagrams</h3>
+                </div>
+                <div class="card-body">
+                    <p>Sequential circuits use memory elements. Most common: D Flip-Flop (7474 IC)</p>
+                    
+                    <div class="ic-card">
+                        <h4>7474 - Dual D Flip-Flop</h4>
+                        <div class="pinout-grid">
+                            <div class="pin-group">
+                                <h5>Flip-Flop 1</h5>
+                                <span class="pin">Pin 2: 1D (Data)</span>
+                                <span class="pin">Pin 3: 1CLK (Clock)</span>
+                                <span class="pin">Pin 4: 1PR (Preset, Active LOW)</span>
+                                <span class="pin">Pin 5: 1CLR (Clear, Active LOW)</span>
+                                <span class="pin">Pin 6: 1Q (Output)</span>
+                                <span class="pin">Pin 7: GND</span>
+                            </div>
+                            <div class="pin-group">
+                                <h5>Flip-Flop 2</h5>
+                                <span class="pin">Pin 12: 2D (Data)</span>
+                                <span class="pin">Pin 11: 2CLK (Clock)</span>
+                                <span class="pin">Pin 10: 2PR (Preset)</span>
+                                <span class="pin">Pin 13: 2CLR (Clear)</span>
+                                <span class="pin">Pin 9: 2Q (Output)</span>
+                                <span class="pin">Pin 14: VCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timing-diagram">
+                        <h4>Live Timing Diagram</h4>
+                        <div class="timing-controls">
+                            <button class="btn-small" id="startClock">Start Clock</button>
+                            <button class="btn-small" id="stopClock">Stop Clock</button>
+                            <button class="btn-small" id="resetTiming">Reset</button>
+                            <div class="clock-speed">
+                                <span>Speed:</span>
+                                <input type="range" id="clockSpeed" min="1" max="10" value="5">
+                            </div>
+                        </div>
+                        <div class="timing-waveform">
+                            <div class="waveform-container">
+                                <div class="waveform-label">CLK</div>
+                                <div class="waveform" id="clkWave"></div>
+                            </div>
+                            <div class="waveform-container">
+                                <div class="waveform-label">D</div>
+                                <div class="waveform" id="dWave"></div>
+                            </div>
+                            <div class="waveform-container">
+                                <div class="waveform-label">Q</div>
+                                <div class="waveform" id="qWave"></div>
+                            </div>
+                            <div class="waveform-container">
+                                <div class="waveform-label">Q'</div>
+                                <div class="waveform" id="qbarWave"></div>
+                            </div>
+                        </div>
+                        <p class="waveform-note">Positive edge-triggered D Flip-Flop. Q changes on rising clock edge.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>HDL Implementation</h3>
+                </div>
+                <div class="card-body">
+                    <div class="hdl-code">
+                        <h4>Verilog - D Flip-Flop</h4>
+                        <pre><code class="language-verilog">
+module d_flip_flop(
+    input wire clk,
+    input wire reset_n,
+    input wire d,
+    output reg q,
+    output wire qbar
+);
+    // Asynchronous active-low reset
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n)
+            q <= 1'b0;
+        else
+            q <= d;
+    end
+    
+    assign qbar = ~q;
+endmodule
+
+// Testbench with clock generation
+module d_ff_tb;
+    reg clk, reset_n, d;
+    wire q, qbar;
+    
+    d_flip_flop uut(.clk(clk), .reset_n(reset_n), .d(d), .q(q), .qbar(qbar));
+    
+    // Clock generation (50% duty cycle)
+    initial begin
+        clk = 0;
+        forever #10 clk = ~clk; // 100ns period
+    end
+    
+    initial begin
+        reset_n = 0; d = 0;
+        #15 reset_n = 1; // Release reset
+        
+        // Test sequence
+        d = 1; #30;
+        d = 0; #30;
+        d = 1; #30;
+        d = 0; #30;
+        
+        $finish;
+    end
+    
+    initial begin
+        $monitor("Time=%t, CLK=%b, D=%b, Q=%b, Qbar=%b", 
+                 $time, clk, d, q, qbar);
+    end
+endmodule
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-module">
+                <h3>Test Your Knowledge: Sequential Circuits</h3>
+                <div class="quiz-question">
+                    <p>1. In a D Flip-Flop, when does the output change?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">On falling clock edge</button>
+                        <button class="quiz-option" data-correct="true">On rising clock edge</button>
+                        <button class="quiz-option">Immediately when D changes</button>
+                        <button class="quiz-option">After 2 clock cycles</button>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2. How many flip-flops are in a 7474 IC?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">1</button>
+                        <button class="quiz-option" data-correct="true">2</button>
+                        <button class="quiz-option">4</button>
+                        <button class="quiz-option">8</button>
+                    </div>
+                </div>
+                <div class="quiz-result">
+                    <p>Score: <span id="quizScore3">0</span>/2</p>
+                    <button class="btn-small" onclick="resetQuiz(3)">Retry Quiz</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-download"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Resources & Downloads</h2>
+                <p class="section-subtitle">Datasheets, PDFs, and reference materials for digital electronics</p>
+            </div>
+        </div>
+        
+        <article class="resources-grid">
+            <div class="resource-card">
+                <h3><i class="fas fa-file-pdf"></i> IC Datasheets</h3>
+                <ul class="resource-list">
+                    <li><a href="#" onclick="downloadResource('7408-datasheet')">7408 - Quad 2-input AND Gate</a></li>
+                    <li><a href="#" onclick="downloadResource('7432-datasheet')">7432 - Quad 2-input OR Gate</a></li>
+                    <li><a href="#" onclick="downloadResource('7486-datasheet')">7486 - Quad 2-input XOR Gate</a></li>
+                    <li><a href="#" onclick="downloadResource('7474-datasheet')">7474 - Dual D Flip-Flop</a></li>
+                    <li><a href="#" onclick="downloadResource('74151-datasheet')">74151 - 8:1 Multiplexer</a></li>
+                    <li><a href="#" onclick="downloadResource('74138-datasheet')">74138 - 3-to-8 Decoder</a></li>
+                </ul>
+            </div>
+            
+            <div class="resource-card">
+                <h3><i class="fas fa-book"></i> Learning Materials</h3>
+                <ul class="resource-list">
+                    <li><a href="#" onclick="downloadResource('boolean-algebra-guide')">Boolean Algebra Cheat Sheet</a></li>
+                    <li><a href="#" onclick="downloadResource('kmap-guide')">Karnaugh Map Simplification Guide</a></li>
+                    <li><a href="#" onclick="downloadResource('hdl-quickstart')">Verilog/VHDL Quick Start Guide</a></li>
+                    <li><a href="#" onclick="downloadResource('timing-diagram-basics')">Timing Diagram Fundamentals</a></li>
+                    <li><a href="#" onclick="downloadResource('ic-pinout-reference')">Common IC Pinout Reference</a></li>
+                </ul>
+            </div>
+            
+            <div class="resource-card">
+                <h3><i class="fas fa-graduation-cap"></i> Glossary</h3>
+                <div class="glossary">
+                    <dl>
+                        <dt>SSI (Small Scale Integration)</dt>
+                        <dd>Integrated circuits containing fewer than 10 logic gates.</dd>
+                        
+                        <dt>MSI (Medium Scale Integration)</dt>
+                        <dd>Integrated circuits containing 10 to 100 logic gates.</dd>
+                        
+                        <dt>Combinational Logic</dt>
+                        <dd>Digital circuits whose outputs depend only on current inputs.</dd>
+                        
+                        <dt>Sequential Logic</dt>
+                        <dd>Digital circuits whose outputs depend on current and past inputs (have memory).</dd>
+                        
+                        <dt>Flip-Flop</dt>
+                        <dd>A bistable multivibrator capable of storing one bit of information.</dd>
+                        
+                        <dt>Karnaugh Map (K-Map)</dt>
+                        <dd>A graphical method for simplifying Boolean expressions.</dd>
+                        
+                        <dt>HDL (Hardware Description Language)</dt>
+                        <dd>A specialized language for describing electronic circuits (Verilog, VHDL).</dd>
+                    </dl>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FlipFlop Zone</h3>
+                    <p>An educational platform for digital electronics engineering students. Created by BTech students for BTech students.</p>
+                    <p>Version 2.0 - Enhanced with interactive simulations</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#combinational-ssi">Combinational SSI</a></li>
+                        <li><a href="#combinational-msi">Combinational MSI</a></li>
+                        <li><a href="#sequential-ssi">Sequential SSI</a></li>
+                        <li><a href="#simulator">Gate Simulator</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-icons">
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    </div>
+                    <p>For suggestions or contributions:</p>
+                    <p>contact@flipflopzone.edu</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 FlipFlop Zone. All educational content is available under Creative Commons License.</p>
+                <p>This project uses semantic HTML5, CSS3, and vanilla JavaScript for optimal performance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Code -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script>
+        // FlipFlop Zone - Main JavaScript File
+
+        // DOM Elements
+        const darkModeBtn = document.getElementById('darkModeBtn');
+        const gateButtons = document.querySelectorAll('.gate-btn');
+        const inputButtons = document.querySelectorAll('.input-btn');
+        const truthTable = document.getElementById('truthTable');
+        const quizOptions = document.querySelectorAll('.quiz-option');
+
+        // State Variables
+        let currentGate = 'AND';
+        let inputA = 0;
+        let inputB = 0;
+        let quizScores = {1: 0, 2: 0, 3: 0};
+        let clockInterval = null;
+        let clockSpeed = 5; // 1-10 scale
+        let kmapState = [0, 0, 0, 0]; // For 2x2 K-Map
+
+        // Gate Logic Functions
+        const gateLogic = {
+            AND: (a, b) => a && b,
+            OR: (a, b) => a || b,
+            NAND: (a, b) => !(a && b),
+            NOR: (a, b) => !(a || b),
+            XOR: (a, b) => a !== b,
+            XNOR: (a, b) => a === b
+        };
+
+        // IC Pinout Data
+        const icPinouts = {
+            'AND': {
+                name: '7408 Quad 2-input AND Gate',
+                pins: [
+                    {num: 1, name: 'A1', desc: 'Input A of Gate 1'},
+                    {num: 2, name: 'B1', desc: 'Input B of Gate 1'},
+                    {num: 3, name: 'Y1', desc: 'Output of Gate 1'},
+                    {num: 4, name: 'A2', desc: 'Input A of Gate 2'},
+                    {num: 5, name: 'B2', desc: 'Input B of Gate 2'},
+                    {num: 6, name: 'Y2', desc: 'Output of Gate 2'},
+                    {num: 7, name: 'GND', desc: 'Ground (0V)'},
+                    {num: 8, name: 'Y3', desc: 'Output of Gate 3'},
+                    {num: 9, name: 'A3', desc: 'Input A of Gate 3'},
+                    {num: 10, name: 'B3', desc: 'Input B of Gate 3'},
+                    {num: 11, name: 'Y4', desc: 'Output of Gate 4'},
+                    {num: 12, name: 'A4', desc: 'Input A of Gate 4'},
+                    {num: 13, name: 'B4', desc: 'Input B of Gate 4'},
+                    {num: 14, name: 'VCC', desc: 'Positive Supply (+5V)'}
+                ]
+            },
+            'OR': {
+                name: '7432 Quad 2-input OR Gate',
+                pins: [
+                    {num: 1, name: 'A1', desc: 'Input A of Gate 1'},
+                    {num: 2, name: 'B1', desc: 'Input B of Gate 1'},
+                    {num: 3, name: 'Y1', desc: 'Output of Gate 1'},
+                    {num: 4, name: 'A2', desc: 'Input A of Gate 2'},
+                    {num: 5, name: 'B2', desc: 'Input B of Gate 2'},
+                    {num: 6, name: 'Y2', desc: 'Output of Gate 2'},
+                    {num: 7, name: 'GND', desc: 'Ground (0V)'},
+                    {num: 8, name: 'Y3', desc: 'Output of Gate 3'},
+                    {num: 9, name: 'A3', desc: 'Input A of Gate 3'},
+                    {num: 10, name: 'B3', desc: 'Input B of Gate 3'},
+                    {num: 11, name: 'Y4', desc: 'Output of Gate 4'},
+                    {num: 12, name: 'A4', desc: 'Input A of Gate 4'},
+                    {num: 13, name: 'B4', desc: 'Input B of Gate 4'},
+                    {num: 14, name: 'VCC', desc: 'Positive Supply (+5V)'}
+                ]
+            },
+            'NAND': {
+                name: '7400 Quad 2-input NAND Gate',
+                pins: [
+                    {num: 1, name: 'A1', desc: 'Input A of Gate 1'},
+                    {num: 2, name: 'B1', desc: 'Input B of Gate 1'},
+                    {num: 3, name: 'Y1', desc: 'Output of Gate 1'},
+                    {num: 4, name: 'A2', desc: 'Input A of Gate 2'},
+                    {num: 5, name: 'B2', desc: 'Input B of Gate 2'},
+                    {num: 6, name: 'Y2', desc: 'Output of Gate 2'},
+                    {num: 7, name: 'GND', desc: 'Ground (0V)'},
+                    {num: 8, name: 'Y3', desc: 'Output of Gate 3'},
+                    {num: 9, name: 'A3', desc: 'Input A of Gate 3'},
+                    {num: 10, name: 'B3', desc: 'Input B of Gate 3'},
+                    {num: 11, name: 'Y4', desc: 'Output of Gate 4'},
+                    {num: 12, name: 'A4', desc: 'Input A of Gate 4'},
+                    {num: 13, name: 'B4', desc: 'Input B of Gate 4'},
+                    {num: 14, name: 'VCC', desc: 'Positive Supply (+5V)'}
+                ]
+            },
+            'XOR': {
+                name: '7486 Quad 2-input XOR Gate',
+                pins: [
+                    {num: 1, name: 'A1', desc: 'Input A of Gate 1'},
+                    {num: 2, name: 'B1', desc: 'Input B of Gate 1'},
+                    {num: 3, name: 'Y1', desc: 'Output of Gate 1'},
+                    {num: 4, name: 'A2', desc: 'Input A of Gate 2'},
+                    {num: 5, name: 'B2', desc: 'Input B of Gate 2'},
+                    {num: 6, name: 'Y2', desc: 'Output of Gate 2'},
+                    {num: 7, name: 'GND', desc: 'Ground (0V)'},
+                    {num: 8, name: 'Y3', desc: 'Output of Gate 3'},
+                    {num: 9, name: 'A3', desc: 'Input A of Gate 3'},
+                    {num: 10, name: 'B3', desc: 'Input B of Gate 3'},
+                    {num: 11, name: 'Y4', desc: 'Output of Gate 4'},
+                    {num: 12, name: 'A4', desc: 'Input A of Gate 4'},
+                    {num: 13, name: 'B4', desc: 'Input B of Gate 4'},
+                    {num: 14, name: 'VCC', desc: 'Positive Supply (+5V)'}
+                ]
+            }
+        };
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeGateSimulator();
+            initializeTruthTable();
+            initializeICPinout();
+            initializeQuizzes();
+            initializeKMap();
+            initializeTimingDiagram();
+            setupEventListeners();
+            
+            // Initialize Prism for code highlighting
+            if (typeof Prism !== 'undefined') {
+                Prism.highlightAll();
+            }
+        });
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Dark Mode Toggle
+            darkModeBtn.addEventListener('click', toggleDarkMode);
+            
+            // Smooth scrolling for navigation
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    scrollToSection(targetId);
+                });
+            });
+            
+            // Clock speed control
+            const clockSpeedInput = document.getElementById('clockSpeed');
+            if (clockSpeedInput) {
+                clockSpeedInput.addEventListener('input', function() {
+                    clockSpeed = parseInt(this.value);
+                    if (clockInterval) {
+                        stopClock();
+                        startClock();
+                    }
+                });
+            }
+            
+            // Clock control buttons
+            const startBtn = document.getElementById('startClock');
+            const stopBtn = document.getElementById('stopClock');
+            const resetBtn = document.getElementById('resetTiming');
+            
+            if (startBtn) startBtn.addEventListener('click', startClock);
+            if (stopBtn) stopBtn.addEventListener('click', stopClock);
+            if (resetBtn) resetBtn.addEventListener('click', resetTimingDiagram);
+        }
+
+        // Dark Mode Toggle
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-theme');
+            const icon = darkModeBtn.querySelector('i');
+            const text = darkModeBtn.querySelector('span') || darkModeBtn;
+            
+            if (document.body.classList.contains('dark-theme')) {
+                icon.className = 'fas fa-sun';
+                text.textContent = ' Light Mode';
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = ' Dark Mode';
+            }
+            
+            // Save preference to localStorage
+            localStorage.setItem('darkMode', document.body.classList.contains('dark-theme'));
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'true') {
+            document.body.classList.add('dark-theme');
+            const icon = darkModeBtn.querySelector('i');
+            icon.className = 'fas fa-sun';
+            darkModeBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        }
+
+        // Gate Simulator Functions
+        function initializeGateSimulator() {
+            // Set default gate
+            updateGate('AND');
+            updateInput('A', 0);
+            updateInput('B', 0);
+        }
+
+        function updateGate(gate) {
+            currentGate = gate;
+            
+            // Update active button
+            gateButtons.forEach(btn => {
+                if (btn.dataset.gate === gate) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update gate symbol
+            const gateSymbol = document.getElementById('gateSymbol');
+            const gateBody = document.getElementById('gateBody');
+            
+            if (gateSymbol) gateSymbol.textContent = gate;
+            
+            // Update IC pinout
+            updateICPinout(gate);
+            
+            // Update truth table
+            updateTruthTable();
+            
+            // Calculate and display output
+            updateOutput();
+        }
+
+        function updateInput(input, value) {
+            if (input === 'A') inputA = parseInt(value);
+            if (input === 'B') inputB = parseInt(value);
+            
+            // Update active button
+            inputButtons.forEach(btn => {
+                if (btn.dataset.input === input && btn.dataset.value == value) {
+                    btn.classList.add('active');
+                } else if (btn.dataset.input === input) {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            // Update display
+            const inputAValue = document.getElementById('inputAValue');
+            const inputBValue = document.getElementById('inputBValue');
+            
+            if (inputAValue) inputAValue.textContent = inputA;
+            if (inputBValue) inputBValue.textContent = inputB;
+            
+            // Update output
+            updateOutput();
+            
+            // Highlight truth table row
+            highlightTruthTableRow();
+        }
+
+        function updateOutput() {
+            const output = gateLogic[currentGate](inputA, inputB);
+            const outputValue = document.getElementById('outputValue');
+            
+            if (outputValue) {
+                outputValue.textContent = output ? '1' : '0';
+                outputValue.style.color = output ? '#2ecc71' : '#e74c3c';
+                outputValue.style.fontWeight = 'bold';
+            }
+            
+            return output;
+        }
+
+        // Truth Table Functions
+        function initializeTruthTable() {
+            updateTruthTable();
+        }
+
+        function updateTruthTable() {
+            if (!truthTable) return;
+            
+            const tbody = truthTable.querySelector('tbody');
+            tbody.innerHTML = '';
+            
+            // Generate all input combinations
+            const inputs = [[0,0], [0,1], [1,0], [1,1]];
+            
+            inputs.forEach(([a, b], index) => {
+                const output = gateLogic[currentGate](a, b);
+                const row = document.createElement('tr');
+                row.dataset.index = index;
+                
+                row.innerHTML = `
+                    <td>${a}</td>
+                    <td>${b}</td>
+                    <td>${output ? '1' : '0'}</td>
+                `;
+                
+                row.addEventListener('click', () => {
+                    updateInput('A', a);
+                    updateInput('B', b);
+                });
+                
+                tbody.appendChild(row);
+            });
+            
+            // Highlight current row
+            highlightTruthTableRow();
+        }
+
+        function highlightTruthTableRow() {
+            const rows = truthTable.querySelectorAll('tbody tr');
+            rows.forEach(row => {
+                row.classList.remove('active');
+                const a = parseInt(row.children[0].textContent);
+                const b = parseInt(row.children[1].textContent);
+                
+                if (a === inputA && b === inputB) {
+                    row.classList.add('active');
+                }
+            });
+        }
+
+        // IC Pinout Functions
+        function initializeICPinout() {
+            updateICPinout('AND');
+        }
+
+        function updateICPinout(gate) {
+            const icName = document.getElementById('icName');
+            const pinsContainer = document.querySelector('.pins');
+            const pinDetails = document.getElementById('pinDetails');
+            
+            if (!icName || !pinsContainer || !pinDetails) return;
+            
+            const ic = icPinouts[gate];
+            icName.textContent = ic.name;
+            
+            // Clear existing pins
+            pinsContainer.innerHTML = '';
+            pinDetails.innerHTML = '<p>Click on a pin to see its description.</p>';
+            
+            // Create pin elements
+            ic.pins.forEach(pin => {
+                const pinEl = document.createElement('div');
+                pinEl.className = 'pin';
+                pinEl.textContent = `${pin.num}: ${pin.name}`;
+                pinEl.title = `Pin ${pin.num}: ${pin.desc}`;
+                
+                pinEl.addEventListener('click', () => {
+                    // Remove active class from all pins
+                    document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked pin
+                    pinEl.classList.add('active');
+                    
+                    // Update pin details
+                    pinDetails.innerHTML = `
+                        <h5>Pin ${pin.num}: ${pin.name}</h5>
+                        <p><strong>Description:</strong> ${pin.desc}</p>
+                        <p><strong>Type:</strong> ${pin.name.includes('VCC') || pin.name.includes('GND') ? 'Power' : 
+                                                  pin.name.startsWith('Y') ? 'Output' : 'Input'}</p>
+                    `;
+                });
+                
+                pinsContainer.appendChild(pinEl);
+            });
+        }
+
+        // Quiz Functions
+        function initializeQuizzes() {
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const question = this.closest('.quiz-question');
+                    const options = question.querySelectorAll('.quiz-option');
+                    const isCorrect = this.dataset.correct === 'true';
+                    const quizId = parseInt(this.closest('.quiz-module').querySelector('.quiz-result span').id.replace('quizScore', ''));
+                    
+                    // Disable all options in this question
+                    options.forEach(opt => {
+                        opt.style.pointerEvents = 'none';
+                        if (opt === this) {
+                            opt.classList.add(isCorrect ? 'correct' : 'incorrect');
+                        } else if (opt.dataset.correct === 'true') {
+                            opt.classList.add('correct');
+                        }
+                    });
+                    
+                    // Update score
+                    if (isCorrect) {
+                        quizScores[quizId] = (quizScores[quizId] || 0) + 1;
+                        updateQuizScore(quizId);
+                    }
+                });
+            });
+        }
+
+        function updateQuizScore(quizId) {
+            const scoreElement = document.getElementById(`quizScore${quizId}`);
+            if (scoreElement) {
+                const totalQuestions = document.querySelectorAll(`#quizScore${quizId}`).length;
+                scoreElement.textContent = quizScores[quizId];
+            }
+        }
+
+        function resetQuiz(quizId) {
+            const quizModule = document.querySelectorAll('.quiz-module')[quizId - 1];
+            const options = quizModule.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                opt.style.pointerEvents = 'auto';
+            });
+            
+            quizScores[quizId] = 0;
+            updateQuizScore(quizId);
+        }
+
+        // K-Map Functions
+        function initializeKMap() {
+            createInteractiveKMap();
+        }
+
+        function createInteractiveKMap() {
+            const container = document.getElementById('interactiveKMap');
+            if (!container) return;
+            
+            container.innerHTML = `
+                <table class="interactive-kmap-table">
+                    <tr>
+                        <th>AB\\C</th>
+                        <th>0</th>
+                        <th>1</th>
+                    </tr>
+                    <tr>
+                        <th>00</th>
+                        <td class="kmap-cell" data-index="0">${kmapState[0]}</td>
+                        <td class="kmap-cell" data-index="1">${kmapState[1]}</td>
+                    </tr>
+                    <tr>
+                        <th>01</th>
+                        <td class="kmap-cell" data-index="2">${kmapState[2]}</td>
+                        <td class="kmap-cell" data-index="3">${kmapState[3]}</td>
+                    </tr>
+                </table>
+                <div class="kmap-expression">
+                    <p>Current Expression: F(A,B,C) = Σm(<span id="kmapMinterms"></span>)</p>
+                    <p>Simplified: <span id="kmapSimplified"></span></p>
+                </div>
+            `;
+            
+            // Add click handlers
+            const cells = container.querySelectorAll('.kmap-cell');
+            cells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    const index = parseInt(this.dataset.index);
+                    toggleKMapCell(index);
+                });
+            });
+            
+            updateKMapDisplay();
+        }
+
+        function toggleKMapCell(index) {
+            kmapState[index] = kmapState[index] === 0 ? 1 : 0;
+            updateKMapDisplay();
+        }
+
+        function resetKMap() {
+            kmapState = [0, 0, 0, 0];
+            updateKMapDisplay();
+        }
+
+        function updateKMapDisplay() {
+            const container = document.getElementById('interactiveKMap');
+            if (!container) return;
+            
+            // Update cell values
+            const cells = container.querySelectorAll('.kmap-cell');
+            cells.forEach((cell, index) => {
+                cell.textContent = kmapState[index];
+                cell.style.backgroundColor = kmapState[index] ? 
+                    'rgba(46, 204, 113, 0.3)' : 'transparent';
+                cell.style.fontWeight = kmapState[index] ? 'bold' : 'normal';
+            });
+            
+            // Update minterm list
+            const minterms = [];
+            kmapState.forEach((value, index) => {
+                if (value === 1) minterms.push(index);
+            });
+            
+            const mintermsElement = document.getElementById('kmapMinterms');
+            const simplifiedElement = document.getElementById('kmapSimplified');
+            
+            if (mintermsElement) {
+                mintermsElement.textContent = minterms.join(',');
+            }
+            
+            if (simplifiedElement) {
+                // Simple simplification logic for demonstration
+                let simplified = '0';
+                if (minterms.length === 4) simplified = '1';
+                else if (minterms.length === 3 && !minterms.includes(3)) simplified = 'A\' + BC\'';
+                else if (minterms.length === 2 && minterms.includes(0) && minterms.includes(2)) simplified = 'A\'C\'';
+                else if (minterms.length === 1) simplified = `m${minterms[0]}`;
+                else if (minterms.length === 0) simplified = '0';
+                else simplified = 'Σm(' + minterms.join(',') + ')';
+                
+                simplifiedElement.textContent = simplified;
+            }
+        }
+
+        // Timing Diagram Functions
+        function initializeTimingDiagram() {
+            resetTimingDiagram();
+        }
+
+        function startClock() {
+            if (clockInterval) return;
+            
+            const period = 1000 / clockSpeed; // ms per half cycle
+            
+            let time = 0;
+            let clkState = 0;
+            let dState = 0;
+            let qState = 0;
+            
+            clockInterval = setInterval(() => {
+                time++;
+                
+                // Toggle clock every period
+                if (time % 2 === 0) {
+                    clkState = clkState === 0 ? 1 : 0;
+                    updateWaveform('clkWave', clkState);
+                    
+                    // D flip-flop behavior: Q changes on rising edge
+                    if (clkState === 1) {
+                        qState = dState;
+                        updateWaveform('qWave', qState);
+                        updateWaveform('qbarWave', qState === 0 ? 1 : 0);
+                    }
+                }
+                
+                // Randomly change D input occasionally
+                if (time % 5 === 0 && Math.random() > 0.5) {
+                    dState = dState === 0 ? 1 : 0;
+                    updateWaveform('dWave', dState);
+                }
+                
+                // Reset after many cycles
+                if (time > 30) {
+                    time = 0;
+                }
+            }, period);
+        }
+
+        function stopClock() {
+            if (clockInterval) {
+                clearInterval(clockInterval);
+                clockInterval = null;
+            }
+        }
+
+        function resetTimingDiagram() {
+            stopClock();
+            
+            // Reset all waveforms to 0
+            ['clkWave', 'dWave', 'qWave', 'qbarWave'].forEach(waveId => {
+                const wave = document.getElementById(waveId);
+                if (wave) {
+                    wave.innerHTML = '';
+                    // Create initial low state
+                    updateWaveform(waveId, 0);
+                }
+            });
+        }
+
+        function updateWaveform(waveId, state) {
+            const wave = document.getElementById(waveId);
+            if (!wave) return;
+            
+            // Create a new segment
+            const segment = document.createElement('div');
+            segment.className = 'wave-segment';
+            segment.style.position = 'absolute';
+            segment.style.top = state === 1 ? '0' : '50%';
+            segment.style.height = state === 1 ? '50%' : '50%';
+            segment.style.width = '20px';
+            segment.style.backgroundColor = state === 1 ? '#00b894' : '#ff7675';
+            segment.style.left = (wave.children.length * 22) + 'px';
+            
+            // Add transition line
+            if (wave.children.length > 0) {
+                const lastChild = wave.lastChild;
+                const lastState = lastChild.style.top === '0px' ? 1 : 0;
+                
+                if (lastState !== state) {
+                    const transition = document.createElement('div');
+                    transition.className = 'wave-transition';
+                    transition.style.position = 'absolute';
+                    transition.style.top = state === 1 ? '0' : '50%';
+                    transition.style.left = (wave.children.length * 22 - 1) + 'px';
+                    transition.style.width = '2px';
+                    transition.style.height = '50%';
+                    transition.style.backgroundColor = '#dfe6e9';
+                    wave.appendChild(transition);
+                }
+            }
+            
+            wave.appendChild(segment);
+            
+            // Limit number of segments
+            while (wave.children.length > 30) {
+                wave.removeChild(wave.firstChild);
+            }
+        }
+
+        // Utility Functions
+        function scrollToSection(sectionId) {
+            // Remove # if present
+            const id = sectionId.startsWith('#') ? sectionId.substring(1) : sectionId;
+            const section = document.getElementById(id);
+            
+            if (section) {
+                const headerHeight = document.querySelector('header').offsetHeight;
+                const offsetTop = section.offsetTop - headerHeight - 20;
+                
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        function downloadResource(resourceName) {
+            alert(`Downloading ${resourceName}.pdf...\n\nNote: In a real implementation, this would trigger a file download.\nFor now, please check the Resources section for online datasheets.`);
+        }
+
+        // Event Delegation for Dynamic Elements
+        document.addEventListener('click', function(e) {
+            // Gate buttons
+            if (e.target.classList.contains('gate-btn')) {
+                const gate = e.target.dataset.gate;
+                updateGate(gate);
+            }
+            
+            // Input buttons
+            if (e.target.classList.contains('input-btn')) {
+                const input = e.target.dataset.input;
+                const value = parseInt(e.target.dataset.value);
+                updateInput(input, value);
+            }
+            
+            // Quiz options (handled in initializeQuizzes)
+            
+            // Download links
+            if (e.target.closest('.resource-list a')) {
+                e.preventDefault();
+                const resourceName = e.target.closest('a').textContent.toLowerCase().replace(/[^a-z0-9]/g, '-');
+                downloadResource(resourceName);
+            }
+        });
+
+        // Export functions for global access (for onclick attributes in HTML)
+        window.scrollToSection = scrollToSection;
+        window.resetQuiz = resetQuiz;
+        window.toggleKMapCell = toggleKMapCell;
+        window.resetKMap = resetKMap;
+        window.downloadResource = downloadResource;
+        window.showAllSections = function() {
+            scrollToSection('combinational-ssi');
+        };
+
+        // Initialize everything when page loads
+        window.addEventListener('load', function() {
+            // Additional initialization if needed
+            console.log('FlipFlop Zone v2.0 loaded successfully!');
+            
+            // Check for URL hash and scroll to section
+            if (window.location.hash) {
+                setTimeout(() => {
+                    scrollToSection(window.location.hash);
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
