@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="flipflop1.css">
+    <script src="flipflop.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlipFlop Zone - Digital Electronics Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle">
+        <button id="darkModeBtn" aria-label="Toggle dark mode">
+            <i class="fas fa-moon"></i> Dark Mode
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-microchip logo-icon"></i>
+                <h1>FlipFlop <span>Zone</span></h1>
+                <span class="tagline">Digital Electronics Engineering Hub</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#combinational-ssi">Combinational SSI</a></li>
+                    <li><a href="#combinational-msi">Combinational MSI</a></li>
+                    <li><a href="#sequential-ssi">Sequential SSI</a></li>
+                    <li><a href="#simulator">Gate Simulator</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Master Digital Electronics</h2>
+            <p>Interactive learning platform with live simulations, IC pinouts, HDL code, and practical engineering insights for BTech students.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="scrollToSection('simulator')">Try Live Simulator</button>
+                <button class="btn btn-outline" onclick="scrollToSection('combinational-ssi')">Start Learning</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Gate Simulator -->
+    <section id="simulator" class="section simulator-section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-sliders-h"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Live Logic Gate Simulator</h2>
+                <p class="section-subtitle">Interactive circuit simulation - Toggle inputs to see real-time outputs</p>
+            </div>
+        </div>
+        
+        <article class="simulator-container">
+            <div class="simulator-controls">
+                <div class="gate-selector">
+                    <h3>Select Gate Type</h3>
+                    <div class="gate-buttons">
+                        <button class="gate-btn active" data-gate="AND">AND Gate</button>
+                        <button class="gate-btn" data-gate="OR">OR Gate</button>
+                        <button class="gate-btn" data-gate="NAND">NAND Gate</button>
+                        <button class="gate-btn" data-gate="NOR">NOR Gate</button>
+                        <button class="gate-btn" data-gate="XOR">XOR Gate</button>
+                        <button class="gate-btn" data-gate="XNOR">XNOR Gate</button>
+                    </div>
+                </div>
+                
+                <div class="input-controls">
+                    <h3>Input Controls</h3>
+                    <div class="input-buttons">
+                        <div class="input-group">
+                            <span>Input A:</span>
+                            <button class="input-btn active" data-input="A" data-value="0">0</button>
+                            <button class="input-btn" data-input="A" data-value="1">1</button>
+                        </div>
+                        <div class="input-group">
+                            <span>Input B:</span>
+                            <button class="input-btn active" data-input="B" data-value="0">0</button>
+                            <button class="input-btn" data-input="B" data-value="1">1</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="simulator-visual">
+                <div class="gate-visualization">
+                    <div class="gate-diagram">
+                        <div class="input-a">A = <span id="inputAValue">0</span></div>
+                        <div class="input-b">B = <span id="inputBValue">0</span></div>
+                        <div class="gate-body" id="gateBody">
+                            <span id="gateSymbol">AND</span>
+                        </div>
+                        <div class="output">Y = <span id="outputValue">0</span></div>
+                        <div class="connection connection-a"></div>
+                        <div class="connection connection-b"></div>
+                        <div class="connection connection-out"></div>
+                    </div>
+                </div>
+                
+                <aside class="truth-table">
+                    <h3>Truth Table</h3>
+                    <table id="truthTable">
+                        <thead>
+                            <tr>
+                                <th>A</th>
+                                <th>B</th>
+                                <th>Output</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                    <p class="table-note">Click any row to highlight the corresponding state</p>
+                </aside>
+            </div>
+            
+            <div class="ic-pinout">
+                <h3>IC Pinout: <span id="icName">7408 Quad 2-input AND Gate</span></h3>
+                <div class="pinout-diagram">
+                    <div class="ic-body">
+                        <div class="ic-top">
+                            <div class="notch"></div>
+                        </div>
+                        <div class="pins">
+                            <!-- Pins will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="pin-description">
+                        <h4>Pin Description</h4>
+                        <div id="pinDetails">
+                            <!-- Will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Combinational SSI Section -->
+    <section id="combinational-ssi" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-project-diagram"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Combinational SSI Circuits</h2>
+                <p class="section-subtitle">Small Scale Integration - Basic logic gates and simple combinational circuits</p>
+            </div>
+        </div>
+        
+        <article class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Basic Logic Gates & IC Pinouts</h3>
+                </div>
+                <div class="card-body">
+                    <p>SSI (Small Scale Integration) refers to ICs with fewer than 10 gates. Here are common SSI ICs with their pin configurations:</p>
+                    
+                    <div class="ic-card">
+                        <h4>7408 - Quad 2-input AND Gate</h4>
+                        <div class="simple-pinout">
+                            <div class="pin-row">
+                                <span class="pin">Pin 1: A1</span>
+                                <span class="pin">Pin 2: B1</span>
+                                <span class="pin">Pin 3: Y1</span>
+                                <span class="pin">Pin 4: A2</span>
+                            </div>
+                            <div class="pin-row">
+                                <span class="pin">Pin 5: B2</span>
+                                <span class="pin">Pin 6: Y2</span>
+                                <span class="pin">Pin 7: GND</span>
+                                <span class="pin">Pin 8: Y3</span>
+                            </div>
+                            <div class="pin-row">
+                                <span class="pin">Pin 9: A3</span>
+                                <span class="pin">Pin 10: B3</span>
+                                <span class="pin">Pin 11: Y4</span>
+                                <span class="pin">Pin 12: A4</span>
+                            </div>
+                            <div class="pin-row">
+                                <span class="pin">Pin 13: B4</span>
+                                <span class="pin">Pin 14: VCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hdl-code">
+                        <h4>Verilog Implementation</h4>
+                        <pre><code class="language-verilog">
+// AND Gate Module
+module and_gate(
+    input wire a,
+    input wire b,
+    output wire y
+);
+    assign y = a & b;
+endmodule
+
+// Testbench
+module and_gate_tb;
+    reg a, b;
+    wire y;
+    
+    and_gate uut(.a(a), .b(b), .y(y));
+    
+    initial begin
+        a = 0; b = 0; #10;
+        a = 0; b = 1; #10;
+        a = 1; b = 0; #10;
+        a = 1; b = 1; #10;
+        $finish;
+    end
+endmodule
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>K-Map Solver & Boolean Simplification</h3>
+                </div>
+                <div class="card-body">
+                    <p>Karnaugh Maps simplify Boolean expressions visually. Try this 3-variable example:</p>
+                    
+                    <div class="k-map-container">
+                        <div class="k-map">
+                            <table>
+                                <caption>K-Map for F(A,B,C) = Σm(0,2,4,5,6)</caption>
+                                <tr>
+                                    <th>AB\C</th>
+                                    <th>0</th>
+                                    <th>1</th>
+                                </tr>
+                                <tr>
+                                    <th>00</th>
+                                    <td class="minterm">1</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <th>01</th>
+                                    <td>0</td>
+                                    <td>0</td>
+                                </tr>
+                                <tr>
+                                    <th>11</th>
+                                    <td class="minterm">1</td>
+                                    <td class="minterm">1</td>
+                                </tr>
+                                <tr>
+                                    <th>10</th>
+                                    <td class="minterm">1</td>
+                                    <td class="minterm">1</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="k-map-solution">
+                            <h4>Simplified Expression:</h4>
+                            <p class="boolean-expr">F = A'B'C' + AB' + AC'</p>
+                            <p>Groups identified:</p>
+                            <ul>
+                                <li>Quad: A (Covers minterms 4,5,6,7)</li>
+                                <li>Pair: B'C' (Covers minterms 0,4)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-kmap">
+                        <h4>Interactive K-Map</h4>
+                        <div class="kmap-controls">
+                            <button class="btn-small" onclick="toggleKMapCell(0)">Toggle 0</button>
+                            <button class="btn-small" onclick="toggleKMapCell(1)">Toggle 1</button>
+                            <button class="btn-small" onclick="toggleKMapCell(2)">Toggle 2</button>
+                            <button class="btn-small" onclick="toggleKMapCell(3)">Toggle 3</button>
+                            <button class="btn-small" onclick="resetKMap()">Reset</button>
+                        </div>
+                        <div id="interactiveKMap">
+                            <!-- Interactive K-Map will be inserted by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-module">
+                <h3>Test Your Knowledge: SSI Circuits</h3>
+                <div class="quiz-question">
+                    <p>1. How many independent AND gates are in a 7408 IC?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option" data-correct="true">4</button>
+                        <button class="quiz-option">2</button>
+                        <button class="quiz-option">6</button>
+                        <button class="quiz-option">8</button>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2. Which of these is a universal gate?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">AND</button>
+                        <button class="quiz-option">OR</button>
+                        <button class="quiz-option" data-correct="true">NAND</button>
+                        <button class="quiz-option">XOR</button>
+                    </div>
+                </div>
+                <div class="quiz-result">
+                    <p>Score: <span id="quizScore1">0</span>/2</p>
+                    <button class="btn-small" onclick="resetQuiz(1)">Retry Quiz</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Combinational MSI Section -->
+    <section id="combinational-msi" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-cogs"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Combinational MSI Circuits</h2>
+                <p class="section-subtitle">Medium Scale Integration - Complex combinational circuits with 10-100 gates</p>
+            </div>
+        </div>
+        
+        <article class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>MSI Components & Pinouts</h3>
+                </div>
+                <div class="card-body">
+                    <p>MSI (Medium Scale Integration) ICs contain 10-100 gates. Common examples:</p>
+                    
+                    <div class="ic-card">
+                        <h4>74151 - 8:1 Multiplexer</h4>
+                        <div class="pinout-grid">
+                            <div class="pin-group">
+                                <h5>Input Pins</h5>
+                                <span class="pin">Pin 4: D0</span>
+                                <span class="pin">Pin 3: D1</span>
+                                <span class="pin">Pin 2: D2</span>
+                                <span class="pin">Pin 1: D3</span>
+                                <span class="pin">Pin 15: D4</span>
+                                <span class="pin">Pin 14: D5</span>
+                                <span class="pin">Pin 13: D6</span>
+                                <span class="pin">Pin 12: D7</span>
+                            </div>
+                            <div class="pin-group">
+                                <h5>Control Pins</h5>
+                                <span class="pin">Pin 11: S0 (LSB)</span>
+                                <span class="pin">Pin 10: S1</span>
+                                <span class="pin">Pin 9: S2 (MSB)</span>
+                                <span class="pin">Pin 7: Enable (Active LOW)</span>
+                            </div>
+                            <div class="pin-group">
+                                <h5>Output Pins</h5>
+                                <span class="pin">Pin 5: Y (Output)</span>
+                                <span class="pin">Pin 6: W (Complement)</span>
+                                <span class="pin">Pin 8: GND</span>
+                                <span class="pin">Pin 16: VCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="hdl-code">
+                        <h4>VHDL Implementation - 8:1 MUX</h4>
+                        <pre><code class="language-vhdl">
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity mux8to1 is
+    Port (
+        D : in STD_LOGIC_VECTOR (7 downto 0);
+        S : in STD_LOGIC_VECTOR (2 downto 0);
+        Y : out STD_LOGIC
+    );
+end mux8to1;
+
+architecture Behavioral of mux8to1 is
+begin
+    process(D, S)
+    begin
+        case S is
+            when "000" => Y <= D(0);
+            when "001" => Y <= D(1);
+            when "010" => Y <= D(2);
+            when "011" => Y <= D(3);
+            when "100" => Y <= D(4);
+            when "101" => Y <= D(5);
+            when "110" => Y <= D(6);
+            when "111" => Y <= D(7);
+            when others => Y <= '0';
+        end case;
+    end process;
+end Behavioral;
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-module">
+                <h3>Test Your Knowledge: MSI Circuits</h3>
+                <div class="quiz-question">
+                    <p>1. How many selection lines does an 8:1 multiplexer have?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">2</button>
+                        <button class="quiz-option" data-correct="true">3</button>
+                        <button class="quiz-option">4</button>
+                        <button class="quiz-option">8</button>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2. Which IC is a 4-bit magnitude comparator?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">7408</button>
+                        <button class="quiz-option">74138</button>
+                        <button class="quiz-option" data-correct="true">7485</button>
+                        <button class="quiz-option">7474</button>
+                    </div>
+                </div>
+                <div class="quiz-result">
+                    <p>Score: <span id="quizScore2">0</span>/2</p>
+                    <button class="btn-small" onclick="resetQuiz(2)">Retry Quiz</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Sequential SSI Section -->
+    <section id="sequential-ssi" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-history"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Sequential SSI Circuits</h2>
+                <p class="section-subtitle">Circuits with memory - Output depends on current and past inputs</p>
+            </div>
+        </div>
+        
+        <article class="content-grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Flip-Flops & Timing Diagrams</h3>
+                </div>
+                <div class="card-body">
+                    <p>Sequential circuits use memory elements. Most common: D Flip-Flop (7474 IC)</p>
+                    
+                    <div class="ic-card">
+                        <h4>7474 - Dual D Flip-Flop</h4>
+                        <div class="pinout-grid">
+                            <div class="pin-group">
+                                <h5>Flip-Flop 1</h5>
+                                <span class="pin">Pin 2: 1D (Data)</span>
+                                <span class="pin">Pin 3: 1CLK (Clock)</span>
+                                <span class="pin">Pin 4: 1PR (Preset, Active LOW)</span>
+                                <span class="pin">Pin 5: 1CLR (Clear, Active LOW)</span>
+                                <span class="pin">Pin 6: 1Q (Output)</span>
+                                <span class="pin">Pin 7: GND</span>
+                            </div>
+                            <div class="pin-group">
+                                <h5>Flip-Flop 2</h5>
+                                <span class="pin">Pin 12: 2D (Data)</span>
+                                <span class="pin">Pin 11: 2CLK (Clock)</span>
+                                <span class="pin">Pin 10: 2PR (Preset)</span>
+                                <span class="pin">Pin 13: 2CLR (Clear)</span>
+                                <span class="pin">Pin 9: 2Q (Output)</span>
+                                <span class="pin">Pin 14: VCC</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timing-diagram">
+                        <h4>Live Timing Diagram</h4>
+                        <div class="timing-controls">
+                            <button class="btn-small" id="startClock">Start Clock</button>
+                            <button class="btn-small" id="stopClock">Stop Clock</button>
+                            <button class="btn-small" id="resetTiming">Reset</button>
+                            <div class="clock-speed">
+                                <span>Speed:</span>
+                                <input type="range" id="clockSpeed" min="1" max="10" value="5">
+                            </div>
+                        </div>
+                        <div class="timing-waveform">
+                            <div class="waveform-container">
+                                <div class="waveform-label">CLK</div>
+                                <div class="waveform" id="clkWave"></div>
+                            </div>
+                            <div class="waveform-container">
+                                <div class="waveform-label">D</div>
+                                <div class="waveform" id="dWave"></div>
+                            </div>
+                            <div class="waveform-container">
+                                <div class="waveform-label">Q</div>
+                                <div class="waveform" id="qWave"></div>
+                            </div>
+                            <div class="waveform-container">
+                                <div class="waveform-label">Q'</div>
+                                <div class="waveform" id="qbarWave"></div>
+                            </div>
+                        </div>
+                        <p class="waveform-note">Positive edge-triggered D Flip-Flop. Q changes on rising clock edge.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3>HDL Implementation</h3>
+                </div>
+                <div class="card-body">
+                    <div class="hdl-code">
+                        <h4>Verilog - D Flip-Flop</h4>
+                        <pre><code class="language-verilog">
+module d_flip_flop(
+    input wire clk,
+    input wire reset_n,
+    input wire d,
+    output reg q,
+    output wire qbar
+);
+    // Asynchronous active-low reset
+    always @(posedge clk or negedge reset_n) begin
+        if (!reset_n)
+            q <= 1'b0;
+        else
+            q <= d;
+    end
+    
+    assign qbar = ~q;
+endmodule
+
+// Testbench with clock generation
+module d_ff_tb;
+    reg clk, reset_n, d;
+    wire q, qbar;
+    
+    d_flip_flop uut(.clk(clk), .reset_n(reset_n), .d(d), .q(q), .qbar(qbar));
+    
+    // Clock generation (50% duty cycle)
+    initial begin
+        clk = 0;
+        forever #10 clk = ~clk; // 100ns period
+    end
+    
+    initial begin
+        reset_n = 0; d = 0;
+        #15 reset_n = 1; // Release reset
+        
+        // Test sequence
+        d = 1; #30;
+        d = 0; #30;
+        d = 1; #30;
+        d = 0; #30;
+        
+        $finish;
+    end
+    
+    initial begin
+        $monitor("Time=%t, CLK=%b, D=%b, Q=%b, Qbar=%b", 
+                 $time, clk, d, q, qbar);
+    end
+endmodule
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-module">
+                <h3>Test Your Knowledge: Sequential Circuits</h3>
+                <div class="quiz-question">
+                    <p>1. In a D Flip-Flop, when does the output change?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">On falling clock edge</button>
+                        <button class="quiz-option" data-correct="true">On rising clock edge</button>
+                        <button class="quiz-option">Immediately when D changes</button>
+                        <button class="quiz-option">After 2 clock cycles</button>
+                    </div>
+                </div>
+                <div class="quiz-question">
+                    <p>2. How many flip-flops are in a 7474 IC?</p>
+                    <div class="quiz-options">
+                        <button class="quiz-option">1</button>
+                        <button class="quiz-option" data-correct="true">2</button>
+                        <button class="quiz-option">4</button>
+                        <button class="quiz-option">8</button>
+                    </div>
+                </div>
+                <div class="quiz-result">
+                    <p>Score: <span id="quizScore3">0</span>/2</p>
+                    <button class="btn-small" onclick="resetQuiz(3)">Retry Quiz</button>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="section">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-download"></i>
+            </div>
+            <div>
+                <h2 class="section-title">Resources & Downloads</h2>
+                <p class="section-subtitle">Datasheets, PDFs, and reference materials for digital electronics</p>
+            </div>
+        </div>
+        
+        <article class="resources-grid">
+            <div class="resource-card">
+                <h3><i class="fas fa-file-pdf"></i> IC Datasheets</h3>
+                <ul class="resource-list">
+                    <li><a href="#" onclick="downloadResource('7408-datasheet')">7408 - Quad 2-input AND Gate</a></li>
+                    <li><a href="#" onclick="downloadResource('7432-datasheet')">7432 - Quad 2-input OR Gate</a></li>
+                    <li><a href="#" onclick="downloadResource('7486-datasheet')">7486 - Quad 2-input XOR Gate</a></li>
+                    <li><a href="#" onclick="downloadResource('7474-datasheet')">7474 - Dual D Flip-Flop</a></li>
+                    <li><a href="#" onclick="downloadResource('74151-datasheet')">74151 - 8:1 Multiplexer</a></li>
+                    <li><a href="#" onclick="downloadResource('74138-datasheet')">74138 - 3-to-8 Decoder</a></li>
+                </ul>
+            </div>
+            
+            <div class="resource-card">
+                <h3><i class="fas fa-book"></i> Learning Materials</h3>
+                <ul class="resource-list">
+                    <li><a href="#" onclick="downloadResource('boolean-algebra-guide')">Boolean Algebra Cheat Sheet</a></li>
+                    <li><a href="#" onclick="downloadResource('kmap-guide')">Karnaugh Map Simplification Guide</a></li>
+                    <li><a href="#" onclick="downloadResource('hdl-quickstart')">Verilog/VHDL Quick Start Guide</a></li>
+                    <li><a href="#" onclick="downloadResource('timing-diagram-basics')">Timing Diagram Fundamentals</a></li>
+                    <li><a href="#" onclick="downloadResource('ic-pinout-reference')">Common IC Pinout Reference</a></li>
+                </ul>
+            </div>
+            
+            <div class="resource-card">
+                <h3><i class="fas fa-graduation-cap"></i> Glossary</h3>
+                <div class="glossary">
+                    <dl>
+                        <dt>SSI (Small Scale Integration)</dt>
+                        <dd>Integrated circuits containing fewer than 10 logic gates.</dd>
+                        
+                        <dt>MSI (Medium Scale Integration)</dt>
+                        <dd>Integrated circuits containing 10 to 100 logic gates.</dd>
+                        
+                        <dt>Combinational Logic</dt>
+                        <dd>Digital circuits whose outputs depend only on current inputs.</dd>
+                        
+                        <dt>Sequential Logic</dt>
+                        <dd>Digital circuits whose outputs depend on current and past inputs (have memory).</dd>
+                        
+                        <dt>Flip-Flop</dt>
+                        <dd>A bistable multivibrator capable of storing one bit of information.</dd>
+                        
+                        <dt>Karnaugh Map (K-Map)</dt>
+                        <dd>A graphical method for simplifying Boolean expressions.</dd>
+                        
+                        <dt>HDL (Hardware Description Language)</dt>
+                        <dd>A specialized language for describing electronic circuits (Verilog, VHDL).</dd>
+                    </dl>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FlipFlop Zone</h3>
+                    <p>An educational platform for digital electronics engineering students. Created by BTech students for BTech students.</p>
+                    <p>Version 2.0 - Enhanced with interactive simulations</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#combinational-ssi">Combinational SSI</a></li>
+                        <li><a href="#combinational-msi">Combinational MSI</a></li>
+                        <li><a href="#sequential-ssi">Sequential SSI</a></li>
+                        <li><a href="#simulator">Gate Simulator</a></li>
+                        <li><a href="#resources">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-icons">
+                        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    </div>
+                    <p>For suggestions or contributions:</p>
+                    <p>contact@flipflopzone.edu</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 FlipFlop Zone. All educational content is available under Creative Commons License.</p>
+                <p>This project uses semantic HTML5, CSS3, and vanilla JavaScript for optimal performance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
